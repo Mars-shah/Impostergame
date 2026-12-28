@@ -107,19 +107,19 @@ function renderMafia(name,title,wait){
 function home(){
  document.body.classList.toggle('dark',mafia)
  $('exit').hidden=true
- main.innerHTML=$('art').innerHTML+(mafia?'<h1>MAF<span>I</span>A</h1>':'<h1>IMPOST<span>O</span>R</h1>')+tabs()+(mafia?'<small>5–20 players · No narrator</small><p>Survive the night. Expose the Mafia by day.</p>':'<small>3–20 players · 1 liar</small><p>One secret word. One of you is bluffing.</p>')+
+ main.innerHTML=$('art').innerHTML+(mafia?'<h1>MAF<span>I</span>A</h1>':'<h1>IMPOST<span>O</span>R</h1>')+tabs()+(mafia?'<small>4–20 players · No narrator</small><p>Survive the night. Expose the Mafia by day.</p>':'<small>3–20 players · 1 liar</small><p>One secret word. One of you is bluffing.</p>')+
  btn(icon('M13 3h14q3 0 3 3v28q0 3-3 3H13q-3 0-3-3V6q0-3 3-3M18 32h4M17 8h6')+'<div>One device<em>Pass the phone around</em></div><strong>›</strong>','setup(0)','option hot')+
  btn(icon('M15 22q-11-1-11 11h26q0-12-11-11M17 6a7 7 0 1 0 .01 0M28 8a6 6 0 0 1 0 12m1 3q8 0 8 9h-3')+'<div>Host a room<em>Everyone on their own phone</em></div><strong>›</strong>','setup(1)','option')+btn('Join with a code →','setup(2)','join')
 }
 function setup(type){
  $('exit').hidden=false
- main.innerHTML='<div class="panel"><small>After dark</small><h2>'+['One device','Host a room','Join a room'][type]+'</h2>'+(type===0?'<p>Enter '+(mafia?5:3)+'–20 names, one per line or separated by commas.</p><textarea id="names" rows="5" placeholder="Alex, Sam, Taylor">'+esc(names)+'</textarea>':'<label class="label" for="name">Your name</label><input id="name" maxlength="18" placeholder="Nickname">'+(type===2?'<label class="label" for="code">Room code</label><input id="code" maxlength="5" style="text-transform:uppercase" value="'+esc(new URLSearchParams(location.search).get('room')||'')+'">':''))+btn(['Choose settings','Create room','Join room'][type],'enter('+type+')','hot')+'</div>'
+ main.innerHTML='<div class="panel"><small>After dark</small><h2>'+['One device','Host a room','Join a room'][type]+'</h2>'+(type===0?'<p>Enter '+(mafia?4:3)+'–20 names, one per line or separated by commas.</p><textarea id="names" rows="5" placeholder="Alex, Sam, Taylor">'+esc(names)+'</textarea>':'<label class="label" for="name">Your name</label><input id="name" maxlength="18" placeholder="Nickname">'+(type===2?'<label class="label" for="code">Room code</label><input id="code" maxlength="5" style="text-transform:uppercase" value="'+esc(new URLSearchParams(location.search).get('room')||'')+'">':''))+btn(['Choose settings','Create room','Join room'][type],'enter('+type+')','hot')+'</div>'
 }
 function enter(t){
  if(t===0){
   names=$('names').value
   const list=names.split(/[,\n]/).map(s=>s.trim()).filter(Boolean)
-  if(list.length<(mafia?5:3))return note('Enter at least '+(mafia?5:3)+' names.')
+  if(list.length<(mafia?4:3))return note('Enter at least '+(mafia?4:3)+' names.')
   send('create',{name:list.shift(),names:list})
  }else send(t===1?'create':'join',{name:$('name').value,code:$('code')?.value.trim().toUpperCase()})
 }
@@ -175,7 +175,7 @@ function render(){
    h+=speechSetup()+btn('Start round →',"send('start',{mafia:false,speech:config.speech||v.speech,letter:config.letter,mode:config.mode||v.mode,challenge:config.challenge??v.challenge,topic:(config.challenge??v.challenge)?config.topic||v.topic:'Any'})",'hot')
    }
   }else h+=title(mafia?'Mafia':'Impostor')+wait
-  h+='<p>'+ps.length+' / 20 players · '+(mafia?5:3)+' minimum</p>'+roster
+  h+='<p>'+ps.length+' / 20 players · '+(mafia?4:3)+' minimum</p>'+roster
   if(local)h+=btn('Edit names','editNames()','join')
  }else if(mafia){
   h=renderMafia(name,title,wait)

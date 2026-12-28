@@ -111,7 +111,7 @@ function setSpeech(g,a){
  g.letter=g.speech===speechRules[1]?(/^[A-Z]$/.test(a.letter||'')?String(a.letter):letters[draw(letters.length)]):''
 }
 function beginMafia(g){
- check(g.players.length>=5,'Mafia needs at least 5 players.')
+ check(g.players.length>=4,'Mafia needs at least 4 players.')
  const pool=g.players.map(x=>x.id)
  g.roles={}
  function deal(role){g.roles[pool.splice(draw(pool.length),1)[0]]=role}

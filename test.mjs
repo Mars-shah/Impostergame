@@ -32,10 +32,11 @@ try{
  assert.match((await req('sync',h)).winner,/Tie/)
  assert.equal((await req('reset',h)).phase,'lobby')
  }
- for(const local of [false,true]){
-  const h=await req('create',{}, {name:'Host',mafia:true,names:local?['B','C','D','E']:undefined})
+ for(const count of [4,5])for(const local of [false,true]){
+  const guests=['B','C','D','E'].slice(0,count-1)
+  const h=await req('create',{}, {name:'Host',mafia:true,names:local?guests:undefined})
   const people=[h]
-  if(!local)for(const name of ['B','C','D','E'])people.push(await req('join',{code:h.code},{name}))
+  if(!local)for(const name of guests)people.push(await req('join',{code:h.code},{name}))
   let state=await req('start',h,{mafia:true})
   const ids=state.players.map(x=>x.id)
   const call=async(action,user,more={})=>{
@@ -44,7 +45,7 @@ try{
    return state
   }
   const roles={}
-  for(let i=0;i<5;i++){
+  for(let i=0;i<count;i++){
    const u=local?h:people[i]
    const card=await call('sync',u)
    assert.equal(card.actor,ids[i])
@@ -106,7 +107,7 @@ for(const [topic,size] of [['Places',45],['Celebrities',50],...['Food & drinks',
  }
 }
 console.log('Places and Celebrities passed')
-for(const count of [5,8,12,20]){
+for(const count of [4,5,8,12,20]){
  const g=game.lobby()
  const players=Array.from({length:count},(_,i)=>game.add(g,'Player '+i))
  const host=players[0]
@@ -151,6 +152,8 @@ assert(main.innerHTML.includes('Mafia'))
 const g=game.lobby(),host=game.add(g,'a')
 for(const n of ['b','c','d','e'])game.add(g,n)
 assert(ui(game.view(g,host))[0].includes('Speaking rule'))
+assert.throws(()=>game.act({...g,players:g.players.slice(0,3)},host,{action:'start',mafia:true}),/at least 4/)
+assert(ui(game.view({...g,mafia:true,players:g.players.slice(0,4)},host))[0].includes('4 minimum'))
 game.act(g,host,{action:'start',topic:'Space',mode:'Blank',challenge:true,speech:'Starts with…',letter:'R'})
 for(const p of g.players){
  const [hidden,shown]=ui(game.view(g,p))
