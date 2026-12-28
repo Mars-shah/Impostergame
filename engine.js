@@ -40,7 +40,7 @@ function add(g,name){
  g.players.push(p)
  return p
 }
-function lobby(){return {players:[],phase:'lobby',round:0,used:[],rev:0,mode:'Blank',topic:'Any',challenge:false}}
+function lobby(){return {players:[],phase:'lobby',round:0,used:[],rev:0,mode:'Blank',topic:'Any'}}
 function act(g,p,a){
  const host=p===g.players[0], ids=g.players.map(x=>x.id)
  if(a.action==='reset'&&host){g.phase='lobby';return}
@@ -55,7 +55,7 @@ function act(g,p,a){
   setSpeech(g,a)
   check(ids.length>=3,'You need at least 3 players.')
   check(['Blank','Hint','Decoy'].includes(a.mode)&&['Any',...topics].includes(a.topic))
-  g.mode=a.mode;g.topic=a.topic;g.challenge=!!a.challenge
+  g.mode=a.mode;g.topic=a.topic
   let options=topics.filter(t=>a.topic==='Any'||t===a.topic).flatMap(t=>decks[t].split(',').map(w=>[t,...w.split('/')]))
   let fresh=options.filter(o=>!g.used.includes(o[1]))
   if(!fresh.length){g.used=g.used.filter(w=>!options.some(o=>o[1]===w));fresh=options.filter(o=>o[1]!==g.word)}
@@ -78,14 +78,14 @@ function act(g,p,a){
  }else check(false)
 }
 function view(g,p){
- let {phase,round,mode,topic,challenge,rev}=g
- let v={phase,round,mode,topic,challenge,rev,me:p.id,host:g.players[0]===p,players:g.players.map(({id,name})=>({id,name}))}
+ let {phase,round,mode,topic,rev}=g
+ let v={phase,round,mode,topic,rev,me:p.id,host:g.players[0]===p,players:g.players.map(({id,name})=>({id,name}))}
  v.local=!!g.local
  v.mafia=!!g.mafia
  if(g.mafia&&phase!=='lobby')return mafiaView(g,p,v)
- if(!g.mafia){v.speech=g.speech;v.letter=g.letter}
+ if(!g.mafia){v.speech=g.speech;v.letter=g.letter;v.selectedSpeech=g.selectedSpeech;v.selectedLetter=g.selectedLetter}
  if(phase==='lobby')return v
- if(challenge)v.category=g.category
+ if(topic!=='Any')v.category=g.category
  if(phase==='deal'||phase==='talk'){
   v.ready=g.ready
   if(g.local){if(phase==='talk')return {...v,first:g.first};p=g.players[g.ready.length]}
@@ -105,10 +105,12 @@ function view(g,p){
 const speechRules=['Free choice','Starts with…','Locations only','People only','Objects only','Actions only','Food only','One syllable','Exactly 5 letters','No letter E','Two-word phrase','Surprise me']
 function setSpeech(g,a){
  const rule=a.speech||speechRules[0]
- check(speechRules.includes(rule))
+ check(speechRules.includes(rule)||topics.some(t=>rule==='Theme · '+t))
+ g.selectedSpeech=rule
+ g.selectedLetter=typeof a.letter==='string'&&/^[A-Z]$/.test(a.letter)?a.letter:''
  g.speech=rule==='Surprise me'?speechRules[1+draw(speechRules.length-2)]:rule
  const letters='ABCFGLMPRST'
- g.letter=g.speech===speechRules[1]?(/^[A-Z]$/.test(a.letter||'')?String(a.letter):letters[draw(letters.length)]):''
+ g.letter=g.speech===speechRules[1]?(g.selectedLetter||letters[draw(letters.length)]):''
 }
 function beginMafia(g){
  check(g.players.length>=4,'Mafia needs at least 4 players.')

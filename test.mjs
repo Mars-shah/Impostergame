@@ -16,7 +16,7 @@ try{
  const h=await req('create',{}, {name:'Host'})
  const all=[h,...await Promise.all(Array.from({length:19},(_,i)=>req('join',{code:h.code},{name:'P'+i})))]
  assert(all.every(x=>x.token))
- const start={topic:'School',challenge:true,mode}
+ const start={topic:'School',mode}
  assert((await req('start',all[1],start)).error)
  assert.equal((await req('start',h,start)).phase,'deal')
  const cards=await Promise.all(all.map(p=>req('sync',p)))
@@ -69,7 +69,7 @@ try{
   assert.equal(state.winner,'Town wins')
   await call('reset',h)
   await call('game',h,{mafia:false})
-  await call('start',h,{topic:'Sports',mode:'Hint',challenge:true,speech:'Starts with…',letter:'M'})
+  await call('start',h,{topic:'Sports',mode:'Hint',speech:'Starts with…',letter:'M'})
   assert.equal(state.letter,'M')
   assert.equal(state.category,'Sports')
   assert(!state.roles&&!state.mafia)
@@ -92,7 +92,7 @@ for(const [topic,size] of [['Places',45],['Celebrities',50],...['Food & drinks',
   const seen=new Set()
   for(let n=0;n<=size;n++){
    const previous=g.word
-   game.act(g,players[0],{action:'start',mode,topic,challenge:true})
+   game.act(g,players[0],{action:'start',mode,topic})
    assert.equal(g.category,topic)
    assert.notEqual(g.word,previous)
    assert(g.hint && g.decoy && g.word && g.decoy!==g.word)
@@ -154,7 +154,7 @@ for(const n of ['b','c','d','e'])game.add(g,n)
 assert(ui(game.view(g,host))[0].includes('Speaking rule'))
 assert.throws(()=>game.act({...g,players:g.players.slice(0,3)},host,{action:'start',mafia:true}),/at least 4/)
 assert(ui(game.view({...g,mafia:true,players:g.players.slice(0,4)},host))[0].includes('4 minimum'))
-game.act(g,host,{action:'start',topic:'Space',mode:'Blank',challenge:true,speech:'Starts with…',letter:'R'})
+game.act(g,host,{action:'start',topic:'Space',mode:'Blank',speech:'Starts with…',letter:'R'})
 for(const p of g.players){
  const [hidden,shown]=ui(game.view(g,p))
  assert(hidden.includes('Start with R')&&shown.includes('Start with R'))
@@ -167,3 +167,25 @@ for(const p of g.players){
  assert(!hidden.includes('<h2>'+g.roles[p.id]+'</h2>'))
 }
 console.log('Rendered controls passed')
+const settings=ui(game.view({...g,mafia:false,phase:'lobby'},host))[0]
+assert(settings.includes('id="deck"')&&settings.indexOf('id="deck"')<settings.indexOf('id="speech"'))
+assert(!settings.includes('Topic mode'))
+for(const topic of ['Celebrities','Any','Sports']){
+ for(const speech of ['Free choice','Locations only','Theme · School','Starts with…']){
+  game.act(g,host,{action:'reset'})
+  game.act(g,host,{action:'start',topic,mode:'Hint',speech,letter:'S'})
+  if(topic!=='Any')assert.equal(g.category,topic)
+  for(const p of g.players){
+   const state=game.view(g,p)
+   assert.equal(state.speech,speech)
+   assert.equal(state.letter,speech==='Starts with…'?'S':'')
+   const screen=ui(state)[0]
+   assert(screen.includes(state.letter?'Start with S':speech))
+   game.act(g,p,{action:'ready',round:g.round})
+  }
+  const talk=ui(game.view(g,host))[0]
+  assert(!talk.includes('Every clue must relate'))
+  assert(talk.includes(topic==='Any'?'All decks':topic))
+ }
+}
+console.log('Independent deck and speaking controls passed')

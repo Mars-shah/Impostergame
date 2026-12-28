@@ -8,7 +8,7 @@ Both modes require a connection. The standalone server uses one SQLite file (DB_
 
 ## Impostor
 
-Select any of 20 topics or use the combined deck. The speaking rule applies to every person during the clue circle. The group checks compliance aloud. The private card mode (Blank, Hint or Decoy) is independent of this rule.
+Select any of 20 topics or use the combined deck. The deck determines only the secret word pool. Independently choose a speaking rule or theme for everyone. For example, a Celebrities deck with Locations only allows “Toronto” for Drake. The group checks compliance aloud. The private card mode (Blank, Hint or Decoy) is independent of this rule.
 
 ## Mafia
 
