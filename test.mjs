@@ -41,3 +41,27 @@ try{
  assert.equal(p.phase,'result')
  console.log('Passed')
 }finally{s.kill()}
+
+// Draw a full deck in each mode, checking the role views and the refill.
+const game=new Function(readFileSync('engine.js','utf8')+';return {lobby,add,act,view}')()
+for(const [topic,size] of [['Places',45],['Celebrities',50]]){
+ for(const mode of ['Blank','Hint','Decoy']){
+  const g=game.lobby(),players=['A','B','C'].map(n=>game.add(g,n))
+  const seen=new Set()
+  for(let n=0;n<=size;n++){
+   const previous=g.word
+   game.act(g,players[0],{action:'start',mode,topic,challenge:true})
+   assert.equal(g.category,topic)
+   assert.notEqual(g.word,previous)
+   assert(g.hint && g.decoy && g.word && g.decoy!==g.word)
+   if(n<size)assert(!seen.has(g.word))
+   seen.add(g.word)
+   const cards=players.map(p=>game.view(g,p).card[1])
+   assert.equal(cards.filter(w=>w===g.word).length,2)
+   assert(cards.includes(mode==='Hint'?g.hint:mode==='Decoy'?g.decoy:'No word'))
+   game.act(g,players[0],{action:'reset'})
+  }
+  assert.equal(seen.size,size)
+ }
+}
+console.log('Places and Celebrities passed')

@@ -5,7 +5,7 @@ h1{margin:-8px auto 12px;position:relative;font:1000 clamp(50px,14vw,78px)/1 Imp
 </style></head><body>
 <header><b><svg width="30" height="26" viewBox="0 0 30 26"><path fill="#ff6a57" d="M1 25V13a14 13 0 0 1 28 0v12l-7-4-7 4-7-4Z"/><path fill="#180e22" d="M6 9l7 3q-5 8-7-3m18 0-7 3q5 8 7-3"/></svg>After Dark</b><div class="row"><button class="mini" onclick="rules.showModal()">? Rules</button><button class="mini" id="exit" hidden onclick="leave()">Exit</button></div></header>
 <main></main><div id="notice" role="status"></div>
-<dialog id="rules"><small>Field guide</small><h2>Trust no one.</h2><p>1. Everyone gets the same secret word except one impostor. They get nothing, a vague hint, or a believable decoy. With a decoy, even the impostor won’t know their role.</p><p>2. Check cards privately. Starting with the chosen player, go clockwise and say one clue aloud each. Never say your word or part of it. In Topic mode, connect each clue to the setting shown.</p><p>3. Discuss, then vote privately. The impostor loses if they alone get the most votes. Ties let them escape.</p><button onclick="rules.close()">Got it</button></dialog>
+<dialog id="rules"><small>Field guide</small><h2>Trust no one.</h2><p>1. Everyone gets the same secret word except one impostor. They get nothing, a vague hint, or a believable decoy. With a decoy, even the impostor won’t know their role.</p><p>2. Check cards privately. Starting with the chosen player, go clockwise and say one clue aloud each. Never say your word or part of it. In Topic mode, connect each clue to the topic shown.</p><p>3. Discuss, then vote privately. The impostor loses if they alone get the most votes. Ties let them escape.</p><button onclick="rules.close()">Got it</button></dialog>
 <template id="art">
 <svg class="ghost" viewBox="0 0 460 245" aria-hidden="true">
 <defs>
@@ -92,8 +92,8 @@ function render(){
   h+=local?title('Round settings'):'<div class="panel"><small>Room code</small><div class="code">'+session.code+'</div>'+btn('Copy invite link','copyLink()','mini')+'</div>'
   if(host){
    const mode=config.mode||v.mode
-   h+='<label class="label">Impostor card</label><select onchange="config.mode=this.value;render()">'+opts(['Blank','Hint','Decoy'],mode)+'</select><div class="muted">'+({Blank:'You know you’re the impostor. No word.',Hint:'You get one indirect hint and know your role.',Decoy:'A different word. No one knows their role.'})[mode]+'</div><label><input type="checkbox" '+((config.challenge??v.challenge)?'checked':'')+' onchange="config.challenge=this.checked;render()">Topic mode · restrict clues to a setting</label>'
-   if(config.challenge??v.challenge)h+='<select onchange="config.topic=this.value">'+opts(['Any',...topics],config.topic||v.topic)+'</select><div class="muted">Only give clues connected to this setting.</div>'
+   h+='<label class="label">Impostor card</label><select onchange="config.mode=this.value;render()">'+opts(['Blank','Hint','Decoy'],mode)+'</select><div class="muted">'+({Blank:'You know you’re the impostor. No word.',Hint:'You get one indirect hint and know your role.',Decoy:'A different word. No one knows their role.'})[mode]+'</div><label><input type="checkbox" '+((config.challenge??v.challenge)?'checked':'')+' onchange="config.challenge=this.checked;render()">Topic mode · choose a category</label>'
+   if(config.challenge??v.challenge)h+='<select onchange="config.topic=this.value">'+opts(['Any',...topics],config.topic||v.topic)+'</select><div class="muted">Only give clues connected to this topic.</div>'
    h+=btn('Start round →',"send('start',{mode:config.mode||v.mode,challenge:config.challenge??v.challenge,topic:(config.challenge??v.challenge)?config.topic||v.topic:'Any'})",'hot')
   }else h+=wait
   h+='<p>'+ps.length+' / 20 players · 3 minimum</p>'+roster
