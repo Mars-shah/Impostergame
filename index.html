@@ -1,0 +1,125 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Impostor • Trust No One</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e0b17;color:#fff6e5;font:16px system-ui,sans-serif;text-align:center;min-height:100dvh;background-image:radial-gradient(ellipse at 50% 20%,#40203c55,transparent 65%)}header,main{margin:auto;width:min(92%,470px)}header,.row{display:flex;align-items:center;gap:10px;justify-content:space-between}header{width:min(92%,1060px);padding:20px 0}header b,.label,small{font:bold 12px monospace;letter-spacing:2px;text-transform:uppercase;color:#ffa08b}header b{color:#f9eaca;display:flex;align-items:center;gap:9px}main{padding-bottom:38px}button,input,select,textarea{font:inherit;color:inherit;background:#241d31;border:1px solid #493951;border-radius:15px;padding:15px;width:100%;margin:5px 0}button{font-weight:750;cursor:pointer;transition:.18s}button:hover{transform:translateY(-2px);border-color:#ff856e}button:disabled{opacity:.55}button.hot{background:#ff6552;color:#220e16;box-shadow:0 4px #a8363b;border:1px solid #ff987a;margin:14px 0}button.mini{width:auto;border-radius:30px;padding:9px 14px;font-size:13px;margin:0}.ghost{width:100%;height:clamp(153px,27vh,265px);overflow:visible;display:block}.float{animation:bob 4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-7px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+h1{margin:-8px auto 12px;position:relative;font:1000 clamp(50px,14vw,78px)/1 Impact,system-ui;letter-spacing:-.055em;transform:rotate(-3deg) scaleX(.91);text-shadow:0 5px #9b383f,0 9px #271426}h1 span{color:#ff6552}p{color:#c3b7ce;line-height:1.55;margin:10px 0 20px}h2{font-size:34px;letter-spacing:-1px;margin:12px 0;overflow-wrap:anywhere}.option{display:flex;align-items:center;gap:16px;text-align:left;font-size:19px;padding:16px 19px;border-radius:20px;background:linear-gradient(110deg,#30253e,#211b2e);margin:12px 0;box-shadow:0 4px #080610}.option em{display:block;font:14px system-ui;color:#c7b9d3;margin-top:4px}.option.hot em{color:#571e26}.option strong{margin-left:auto;font-size:26px}.icon{width:42px;height:42px;flex:none}.option:not(.hot) svg{color:#c59aff}.join{color:#ff9079;background:none;border:none;margin:0;padding:10px}.panel{border:1px solid #47344d;background:#1c1628;padding:20px;border-radius:24px;margin:16px 0}.label{display:block;text-align:left;margin:17px 0 5px}input,textarea,select{text-align:left;font-weight:550}textarea{resize:vertical}input:focus,textarea:focus,select:focus{outline:2px solid coral}.tile{padding:11px 14px;margin:6px 0;background:#2e243d;border-radius:13px;text-align:left;overflow-wrap:anywhere}.tile b{min-width:0}.tile span{color:#ff9478}.secret{padding:46px 12px;background:radial-gradient(ellipse at top,#583147,#21192f);border:1px solid #995465;border-radius:25px;margin:22px 0}.secret h2{font-size:42px}.code{font:900 38px monospace;letter-spacing:6px}dialog{background:#21192f;color:inherit;border:1px solid #594462;border-radius:22px;width:min(92%,430px);text-align:left;padding:25px}dialog::backdrop{background:#080510db}#notice{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#fff1db;color:#261c31;padding:13px;border-radius:12px;width:max-content;max-width:94%;z-index:3}#notice:empty{display:none}small{letter-spacing:1.3px}.muted{color:#b9aac8;font-size:14px}label:has(input[type=checkbox]){display:flex;align-items:center;gap:10px;text-align:left;margin-top:15px}input[type=checkbox]{width:20px;height:20px;accent-color:coral}
+</style></head><body>
+<header><b><svg width="30" height="26" viewBox="0 0 30 26"><path fill="#ff6a57" d="M1 25V13a14 13 0 0 1 28 0v12l-7-4-7 4-7-4Z"/><path fill="#180e22" d="M6 9l7 3q-5 8-7-3m18 0-7 3q5 8 7-3"/></svg>After Dark</b><div class="row"><button class="mini" onclick="rules.showModal()">? Rules</button><button class="mini" id="exit" hidden onclick="leave()">Exit</button></div></header>
+<main></main><div id="notice" role="status"></div>
+<dialog id="rules"><small>Field guide</small><h2>Trust no one.</h2><p>1. Everyone gets the same secret word except one impostor. They get nothing, a vague hint, or a believable decoy. With a decoy, even the impostor won’t know their role.</p><p>2. Check cards privately. Starting with the chosen player, go clockwise and say one clue aloud each. Never say your word or part of it. In Topic mode, connect each clue to the setting shown.</p><p>3. Discuss, then vote privately. The impostor loses if they alone get the most votes. Ties let them escape.</p><button onclick="rules.close()">Got it</button></dialog>
+<template id="art">
+<svg class="ghost" viewBox="0 0 460 245" aria-hidden="true">
+<defs>
+<linearGradient id="moon" x2="0" y2="1"><stop stop-color="#ff9270"/><stop offset="1" stop-color="#cb2747"/></linearGradient>
+<linearGradient id="robe" x2=".4" y2="1"><stop stop-color="#fff8da"/><stop offset=".65" stop-color="#d9bada"/><stop offset="1" stop-color="#9369ac"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#ff3a55" stop-opacity=".5"/><stop offset="1" stop-color="#ed3e64" stop-opacity="0"/></radialGradient>
+<path id="tree" d="M0 0l-15 38 8-3-16 30 11-4-20 36 30-6v18h5V90l29 7-20-36 11 4L7 35l8 3Z"/>
+<path id="bat" d="M0 0Q8-3 16 4l1-5 3 3 4-3-1 6Q34-1 42 3q-10 3-10 10-7-5-14 3-3-9-11-6Q7 4 0 0"/>
+</defs>
+<ellipse cx="230" cy="117" rx="250" ry="180" fill="url(#halo)"/>
+<circle cx="230" cy="118" r="107" fill="url(#moon)"/>
+<path d="M51 91l124-4-48 8zm234-29 107 6-120 1zm-18 70 150-7-70 12z" fill="#65213f" opacity=".55"/>
+<g fill="#171023"><use href="#bat" transform="translate(104 52) rotate(-16)"/><use href="#bat" transform="translate(298 37) rotate(15) scale(.72)"/><use href="#bat" transform="translate(345 87) rotate(-15) scale(.85)"/>
+<use href="#tree" transform="translate(135 91)"/><use href="#tree" transform="translate(330 90)"/><use href="#tree" transform="translate(65 118) scale(.8)"/><use href="#tree" transform="translate(397 119) scale(.8)"/></g>
+<g fill="#0f0b19"><use href="#tree" transform="translate(92 83) scale(1.25)"/><use href="#tree" transform="translate(363 94) scale(1.2)"/><path d="M0 211Q115 168 228 199q118-30 232 13-230 44-460-1"/></g>
+<g fill="#ffc18d"><path id="star" d="M64 55l2 8 6 2-6 2-2 8-2-8-6-2 6-2Z"/><use href="#star" x="309" y="-28"/><use href="#star" x="350" y="32"/><use href="#star" x="109" y="-46"/></g>
+<g class="float"><path fill="url(#robe)" stroke="#1b1025" stroke-width="6" d="M159 128C166 15 296 16 303 123q23-27 32-10t-26 58q1 31 20 47-25 3-47-11-18 35-47 7-32 32-51-4-27 16-54 8 20-16 22-46-39-33-26-54 9-13 33 10Z"/>
+<path fill="#25152e" d="M172 123c0-82 116-87 118 0 3 69-122 67-118 0"/>
+<path fill="#ff584e" d="M188 108l35 14q-28 26-35-14m86 0-35 14q28 26 35-14"/>
+<path fill="#fff5db" d="M210 144q22 8 42-2l-9 12-3-7-8 10-7-9-5 6Z"/>
+<path fill="#fff" opacity=".76" d="M178 77q23-39 68-25-42-1-68 25"/></g></svg></template>
+<script>
+const topics=TOPICS,main=document.querySelector('main'),$=id=>document.getElementById(id)
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const btn=(t,a,c='')=>'<button class="'+c+'" onclick="'+a+'">'+t+'</button>'
+const icon=d=>'<svg class="icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'
+let v,session=JSON.parse(sessionStorage.room||'null'),shown=false,busy=false,timer,config={},names=''
+function note(t){$('notice').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('notice').textContent='',3500)}
+function home(){
+ $('exit').hidden=true
+ main.innerHTML=$('art').innerHTML+'<h1>IMPOST<span>O</span>R</h1><small>3–20 players &nbsp; · &nbsp; 1 liar</small><p>One secret word. One of you is bluffing.</p>'+
+ btn(icon('M13 3h14q3 0 3 3v28q0 3-3 3H13q-3 0-3-3V6q0-3 3-3M18 32h4M17 8h6')+'<div>One device<em>Pass the phone around</em></div><strong>›</strong>','setup(0)','option hot')+
+ btn(icon('M15 22q-11-1-11 11h26q0-12-11-11M17 6a7 7 0 1 0 .01 0M28 8a6 6 0 0 1 0 12m1 3q8 0 8 9h-3')+'<div>Host a room<em>Everyone on their own phone</em></div><strong>›</strong>','setup(1)','option')+btn('Join with a code →','setup(2)','join')
+}
+function setup(type){
+ $('exit').hidden=false
+ main.innerHTML='<div class="panel"><small>After dark</small><h2>'+['One device','Host a room','Join a room'][type]+'</h2>'+(type===0?'<p>Enter 3–20 names, one per line or separated by commas.</p><textarea id="names" rows="5" placeholder="Alex, Sam, Taylor">'+esc(names)+'</textarea>':'<label class="label" for="name">Your name</label><input id="name" maxlength="18" placeholder="Nickname">'+(type===2?'<label class="label" for="code">Room code</label><input id="code" maxlength="5" style="text-transform:uppercase" value="'+esc(new URLSearchParams(location.search).get('room')||'')+'">':''))+btn(['Choose settings','Create room','Join room'][type],'enter('+type+')','hot')+'</div>'
+}
+function enter(t){
+ if(t===0){
+  names=$('names').value
+  const list=names.split(/[,\n]/).map(s=>s.trim()).filter(Boolean)
+  if(list.length<3)return note('Enter at least three names.')
+  send('create',{name:list.shift(),names:list})
+ }else send(t===1?'create':'join',{name:$('name').value,code:$('code')?.value.trim().toUpperCase()})
+}
+async function send(action,data={}){
+ if(busy)return
+ busy=true
+ try{
+ const r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...session,action,round:v?.round,rev:v?.rev,...data}),signal:AbortSignal.timeout(10000)})
+ const next=await r.json()
+ if(next.error){
+  if(/expired|no longer|unavailable. Check/.test(next.error)&&session)clearRoom()
+  note(next.error);return
+ }
+ if(action==='sync'&&v?.rev===next.rev)return
+ if(next.token){session={code:next.code,token:next.token};sessionStorage.room=JSON.stringify(session)}
+ if(v?.phase!==next.phase||action!=='sync')shown=false
+ v=next;render()
+ }catch{note('Connection lost. Check your network and retry.')}finally{busy=false}
+}
+function clearRoom(){sessionStorage.removeItem('room');session=v=null;shown=false;config={};history.replaceState(null,'',location.pathname);home()}
+async function leave(){
+ if(busy)return
+ if(v&&!confirm(v.host&&!v.local?'Exit as host? The others will need a new room.':'Leave this game?'))return
+ if(v&&!v.host&&v.phase==='lobby')await send('leave')
+ clearRoom()
+}
+function copyLink(){navigator.clipboard.writeText(location.origin+'/?room='+session.code).then(()=>note('Invite link copied'),()=>note('Share code '+session.code))}
+function look(){shown=!shown;render()}
+function reset(){if(v.phase==='result'||confirm('Cancel this round for everyone?'))send('reset')}
+function opts(list,val){return list.map(x=>'<option '+(x===val?'selected':'')+'>'+x+'</option>').join('')}
+function render(){
+ $('exit').hidden=false
+ const {players:ps,phase,me,host,local}=v
+ const name=id=>esc(ps.find(x=>x.id===id).name)
+ const title=t=>'<h2>'+t+'</h2>'
+ const roster=ps.map(p=>'<div class="tile row"><b>'+esc(p.name)+(local?'':p.id===me?' (you)':'')+'</b><span>'+(phase==='result'?p.count+' votes':phase==='lobby'?(host&&p.id!==me?btn('Remove',"send(\'kick\',{id:\'"+p.id+"\'})",'mini'):''): (v.ready||v.voted||[]).includes(p.id)?'✓':'…')+'</span></div>').join('')
+ let h='<small>Round '+(v.round+(phase==='lobby'?1:0))+(v.category?' · '+v.category:'')+'</small>'
+ const card=()=>'<div class="secret"><small>'+v.card[0]+'</small>'+title(v.card[1])+'<p>Keep a straight face.</p></div>'
+ const wait='<p>Waiting for the host…</p>'
+ if(phase==='lobby'){
+  h+=local?title('Round settings'):'<div class="panel"><small>Room code</small><div class="code">'+session.code+'</div>'+btn('Copy invite link','copyLink()','mini')+'</div>'
+  if(host){
+   const mode=config.mode||v.mode
+   h+='<label class="label">Impostor card</label><select onchange="config.mode=this.value;render()">'+opts(['Blank','Hint','Decoy'],mode)+'</select><div class="muted">'+({Blank:'You know you’re the impostor. No word.',Hint:'You get one indirect hint and know your role.',Decoy:'A different word. No one knows their role.'})[mode]+'</div><label><input type="checkbox" '+((config.challenge??v.challenge)?'checked':'')+' onchange="config.challenge=this.checked;render()">Topic mode · restrict clues to a setting</label>'
+   if(config.challenge??v.challenge)h+='<select onchange="config.topic=this.value">'+opts(['Any',...topics],config.topic||v.topic)+'</select><div class="muted">Only give clues connected to this setting.</div>'
+   h+=btn('Start round →',"send('start',{mode:config.mode||v.mode,challenge:config.challenge??v.challenge,topic:(config.challenge??v.challenge)?config.topic||v.topic:'Any'})",'hot')
+  }else h+=wait
+  h+='<p>'+ps.length+' / 20 players · 3 minimum</p>'+roster
+  if(local)h+=btn('Edit names','editNames()','join')
+ }else if(phase==='deal'){
+  const done=v.ready.includes(me)&&!local
+  if(done)h+=title('Card hidden')+'<p>Waiting for everyone to check their cards.</p>'+roster
+  else if(shown)h+=card()+btn('Hide & continue',"send('ready')",'hot')
+  else h+=title(local?'Pass to '+name(ps[v.ready.length].id):name(me))+'<p>Only you should see the next screen.</p>'+btn('Reveal my card','look()','hot')+'<p>'+v.ready.length+' of '+ps.length+' ready</p>'
+ }else if(phase==='talk'){
+  h+=$('art').innerHTML+title(name(v.first)+' starts!')+'<p>Go clockwise. Give one clue each without saying your word.'+(v.category?' Every clue must relate to '+v.category+'.':'')+' Discuss who’s bluffing.</p>'
+  if(!local)h+=(shown?card():'')+btn(shown?'Hide card':'Peek at my card','look()','mini')
+  h+=host?btn('Start voting',"send('vote')",'hot'):wait
+ }else if(phase==='vote'){
+  const voter=local?ps[v.voted.length].id:me
+  if(local&&!shown)h+=title('Pass to '+name(voter))+btn('Vote privately','look()','hot')
+  else if(v.voted.includes(me)&&!local)h+=title('Vote locked')+roster
+  else h+=title('Who’s bluffing?')+'<p>Tap a name to lock your vote.</p>'+ps.filter(p=>p.id!==voter).map(p=>btn(esc(p.name),"send('pick',{id:'"+p.id+"'})")).join('')
+ }else{
+  h+=title(v.winner)+'<div class="secret"><small>Impostor</small>'+title(name(v.imp))+'Word · '+v.word+(v.extra?'<br>'+v.mode+' · '+v.extra:'')+'</div>'+roster+(host?btn('Next round','reset()','hot'):wait)
+ }
+ if(host&&!['lobby','result'].includes(phase))h+=btn('Cancel round','reset()','join')
+ main.innerHTML=h
+}
+function editNames(){names=v.players.map(p=>p.name).join(', ');clearRoom();setup(0)}
+document.addEventListener('visibilitychange',()=>{if(shown&&document.hidden){shown=false;render()}})
+if(session){$('exit').hidden=false;send('sync')}else if(location.search.includes('room='))setup(2);else home()
+setInterval(()=>{if(session&&!v?.local&&!document.hidden&&!(v?.host&&v.phase==='result'))send('sync')},2300)
+</script></body></html>
