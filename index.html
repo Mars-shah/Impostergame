@@ -1,11 +1,37 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Impostor • Trust No One</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>After Dark • Impostor & Mafia</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0e0b17;color:#fff6e5;font:16px system-ui,sans-serif;text-align:center;min-height:100dvh;background-image:radial-gradient(ellipse at 50% 20%,#40203c55,transparent 65%)}header,main{margin:auto;width:min(92%,470px)}header,.row{display:flex;align-items:center;gap:10px;justify-content:space-between}header{width:min(92%,1060px);padding:20px 0}header b,.label,small{font:bold 12px monospace;letter-spacing:2px;text-transform:uppercase;color:#ffa08b}header b{color:#f9eaca;display:flex;align-items:center;gap:9px}main{padding-bottom:38px}button,input,select,textarea{font:inherit;color:inherit;background:#241d31;border:1px solid #493951;border-radius:15px;padding:15px;width:100%;margin:5px 0}button{font-weight:750;cursor:pointer;transition:.18s}button:hover{transform:translateY(-2px);border-color:#ff856e}button:disabled{opacity:.55}button.hot{background:#ff6552;color:#220e16;box-shadow:0 4px #a8363b;border:1px solid #ff987a;margin:14px 0}button.mini{width:auto;border-radius:30px;padding:9px 14px;font-size:13px;margin:0}.ghost{width:100%;height:clamp(153px,27vh,265px);overflow:visible;display:block}.float{animation:bob 4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-7px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 h1{margin:-8px auto 12px;position:relative;font:1000 clamp(50px,14vw,78px)/1 Impact,system-ui;letter-spacing:-.055em;transform:rotate(-3deg) scaleX(.91);text-shadow:0 5px #9b383f,0 9px #271426}h1 span{color:#ff6552}p{color:#c3b7ce;line-height:1.55;margin:10px 0 20px}h2{font-size:34px;letter-spacing:-1px;margin:12px 0;overflow-wrap:anywhere}.option{display:flex;align-items:center;gap:16px;text-align:left;font-size:19px;padding:16px 19px;border-radius:20px;background:linear-gradient(110deg,#30253e,#211b2e);margin:12px 0;box-shadow:0 4px #080610}.option em{display:block;font:14px system-ui;color:#c7b9d3;margin-top:4px}.option.hot em{color:#571e26}.option strong{margin-left:auto;font-size:26px}.icon{width:42px;height:42px;flex:none}.option:not(.hot) svg{color:#c59aff}.join{color:#ff9079;background:none;border:none;margin:0;padding:10px}.panel{border:1px solid #47344d;background:#1c1628;padding:20px;border-radius:24px;margin:16px 0}.label{display:block;text-align:left;margin:17px 0 5px}input,textarea,select{text-align:left;font-weight:550}textarea{resize:vertical}input:focus,textarea:focus,select:focus{outline:2px solid coral}.tile{padding:11px 14px;margin:6px 0;background:#2e243d;border-radius:13px;text-align:left;overflow-wrap:anywhere}.tile b{min-width:0}.tile span{color:#ff9478}.secret{padding:46px 12px;background:radial-gradient(ellipse at top,#583147,#21192f);border:1px solid #995465;border-radius:25px;margin:22px 0}.secret h2{font-size:42px}.code{font:900 38px monospace;letter-spacing:6px}dialog{background:#21192f;color:inherit;border:1px solid #594462;border-radius:22px;width:min(92%,430px);text-align:left;padding:25px}dialog::backdrop{background:#080510db}#notice{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#fff1db;color:#261c31;padding:13px;border-radius:12px;width:max-content;max-width:94%;z-index:3}#notice:empty{display:none}small{letter-spacing:1.3px}.muted{color:#b9aac8;font-size:14px}label:has(input[type=checkbox]){display:flex;align-items:center;gap:10px;text-align:left;margin-top:15px}input[type=checkbox]{width:20px;height:20px;accent-color:coral}
+body{background:radial-gradient(ellipse at 50% 5%,#55102655,transparent 62%),#090811}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:repeating-linear-gradient(110deg,transparent 0 70px,#b8173406 72px,transparent 75px 105px)}
+.tabs{display:flex;gap:4px;padding:4px;background:#100d17;border:1px solid #543041;border-radius:17px;margin:10px 0 14px}
+.tabs button{margin:0;background:none;border:0;padding:11px;color:#c3a7b8}
+.tabs .active{background:#521b2b;color:#fff2dd;box-shadow:inset 0 0 0 1px #ba485c}
+.edict{padding:16px;background:#38111d;border:1px solid #893044;border-radius:18px;margin:14px 0}
+.edict strong{display:block;font-size:24px;margin:6px}
+.edict span{font-size:14px;color:#ffd9cb}
+.ghost{height:clamp(124px,23vh,225px)}
+.eyes{filter:drop-shadow(0 0 6px crimson);animation:glare 4s ease-in-out infinite}
+@keyframes glare{50%{filter:drop-shadow(0 0 12px red)}}
+body.dark .ghost{filter:hue-rotate(-16deg) saturate(1.45)}
+body.dark .float>path:first-child{fill:#291828;stroke:#b73e4d}
+body.dark .float>path:nth-child(2){fill:#08050e}
+body.dark h1{letter-spacing:.05em}
+body.dark .secret{background:#2b101c}
+body.dark{background:radial-gradient(ellipse at 50% 15%,#560b1b88,transparent 60%),#08060b}
+h1{font-size:clamp(44px,13vw,68px)}
+@media(max-height:750px){header{padding:10px 0}.option{padding:12px;margin:8px 0}.ghost{height:18vh}p{margin:7px 0 10px}}
+.watch{animation:blink 6.5s infinite;filter:drop-shadow(0 0 4px #ff1926)}
+@keyframes blink{0%,30%,36%,72%,100%{opacity:.95}32%,34%,79%,94%{opacity:0}}
+body.dark .panel,body.dark .tile{background:#20121b;border-color:#522230}
+body.dark .tile span{color:#ff9385}
+body.dark .option:not(.hot){background:linear-gradient(115deg,#391627,#1c1019)}
+body.dark .option:not(.hot) svg{color:#ff9788}
+body.dark .ghost{height:clamp(130px,22vh,220px)}
 </style></head><body>
 <header><b><svg width="30" height="26" viewBox="0 0 30 26"><path fill="#ff6a57" d="M1 25V13a14 13 0 0 1 28 0v12l-7-4-7 4-7-4Z"/><path fill="#180e22" d="M6 9l7 3q-5 8-7-3m18 0-7 3q5 8 7-3"/></svg>After Dark</b><div class="row"><button class="mini" onclick="rules.showModal()">? Rules</button><button class="mini" id="exit" hidden onclick="leave()">Exit</button></div></header>
 <main></main><div id="notice" role="status"></div>
-<dialog id="rules"><small>Field guide</small><h2>Trust no one.</h2><p>1. Everyone gets the same secret word except one impostor. They get nothing, a vague hint, or a believable decoy. With a decoy, even the impostor won’t know their role.</p><p>2. Check cards privately. Starting with the chosen player, go clockwise and say one clue aloud each. Never say your word or part of it. In Topic mode, connect each clue to the topic shown.</p><p>3. Discuss, then vote privately. The impostor loses if they alone get the most votes. Ties let them escape.</p><button onclick="rules.close()">Got it</button></dialog>
+<dialog id="rules"><small>Field guide</small><h2>Trust no one.</h2><h3>Impostor</h3><p>1. Everyone gets the same secret word except one impostor. They get nothing, a vague hint, or a believable decoy. With a decoy, even the impostor won’t know their role.</p><p>2. Check cards privately. Starting with the chosen player, go clockwise and say one clue aloud each. Never say your word or part of it. The speaking rule applies to everyone, including the impostor. In Topic mode, connect each clue to the topic shown.</p><p>3. Discuss, then vote privately. The impostor loses if they alone get the most votes. Ties let them escape.</p><h3>Mafia</h3><p>At night, the Mafia leader picks a victim. Leadership rotates. The Doctor protects someone and the Detective checks one person’s allegiance. Everyone else makes a cover pick to disguise their role.</p><p>By day, survivors discuss and vote. A tie eliminates nobody. The dead stay quiet. Town wins by removing all Mafia. Mafia wins by equalling or outnumbering the town.</p><button onclick="rules.close()">Got it</button></dialog>
 <template id="art">
 <svg class="ghost" viewBox="0 0 460 245" aria-hidden="true">
 <defs>
@@ -22,10 +48,11 @@ h1{margin:-8px auto 12px;position:relative;font:1000 clamp(50px,14vw,78px)/1 Imp
 <use href="#tree" transform="translate(135 91)"/><use href="#tree" transform="translate(330 90)"/><use href="#tree" transform="translate(65 118) scale(.8)"/><use href="#tree" transform="translate(397 119) scale(.8)"/></g>
 <g fill="#0f0b19"><use href="#tree" transform="translate(92 83) scale(1.25)"/><use href="#tree" transform="translate(363 94) scale(1.2)"/><path d="M0 211Q115 168 228 199q118-30 232 13-230 44-460-1"/></g>
 <g fill="#ffc18d"><path id="star" d="M64 55l2 8 6 2-6 2-2 8-2-8-6-2 6-2Z"/><use href="#star" x="309" y="-28"/><use href="#star" x="350" y="32"/><use href="#star" x="109" y="-46"/></g>
+<g class="watch"><path id="watcher" fill="#ff403d" d="M48 182l9 3q-6 5-9-3m21 0-9 3q6 5 9-3"/><use href="#watcher" x="334" y="8"/><use href="#watcher" x="46" y="17"/></g>
 <g class="float"><path fill="url(#robe)" stroke="#1b1025" stroke-width="6" d="M159 128C166 15 296 16 303 123q23-27 32-10t-26 58q1 31 20 47-25 3-47-11-18 35-47 7-32 32-51-4-27 16-54 8 20-16 22-46-39-33-26-54 9-13 33 10Z"/>
 <path fill="#25152e" d="M172 123c0-82 116-87 118 0 3 69-122 67-118 0"/>
-<path fill="#ff584e" d="M188 108l35 14q-28 26-35-14m86 0-35 14q28 26 35-14"/>
-<path fill="#fff5db" d="M210 144q22 8 42-2l-9 12-3-7-8 10-7-9-5 6Z"/>
+<path class="eyes" fill="#ff3945" d="M188 108l35 14q-28 26-35-14m86 0-35 14q28 26 35-14"/>
+<path fill="#fff5db" d="M202 141Q230 151 260 140L248 157 246 147 236 161 232 148 224 161 220 148 214 156Z"/>
 <path fill="#fff" opacity=".76" d="M178 77q23-39 68-25-42-1-68 25"/></g></svg></template>
 <script>
 const topics=TOPICS,main=document.querySelector('main'),$=id=>document.getElementById(id)
@@ -34,29 +61,73 @@ const btn=(t,a,c='')=>'<button class="'+c+'" onclick="'+a+'">'+t+'</button>'
 const icon=d=>'<svg class="icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'
 let v,session=JSON.parse(sessionStorage.room||'null'),shown=false,busy=false,timer,config={},names=''
 function note(t){$('notice').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('notice').textContent='',3500)}
+const speechRules=SPEECH_RULES
+let mafia=false
+function tabs(){
+ return '<div class="tabs">'+['Impostor','Mafia'].map((t,i)=>btn(t,'switchGame('+i+')',mafia===!!i?'active':'')).join('')+'</div>'
+}
+function switchGame(i){
+ mafia=!!i
+ if(v){mafia=v.mafia;send('game',{mafia:!!i})}
+ else home()
+}
+function speechSetup(){
+ const rule=config.speech||v.speech||speechRules[0]
+ return '<label class="label" for="speech">Speaking rule · everyone</label><select id="speech" onchange="config.speech=this.value;render()">'+opts(speechRules,rule)+'</select>'+
+ (rule===speechRules[1]?'<select aria-label="Starting letter" onchange="config.letter=this.value">'+opts(['Random letter',...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'],config.letter)+'</select>':'')+
+ '<div class="muted">Applies to every player, including the impostor. Check each other’s answers aloud.</div>'
+}
+function restriction(){
+ if(!v.speech||v.speech===speechRules[0])return ''
+ const rule=v.letter?'Start with '+v.letter:v.speech
+ return '<div class="edict"><small>Everyone must follow</small><strong>'+rule+'</strong><span>'+(v.speech==='Two-word phrase'?'Say exactly two connected words.':v.speech==='Locations only'?'Name a related place, like a library or Paris.':'Say one related word or name per turn.')+'</span></div>'
+}
+function renderMafia(name,title,wait){
+ const {phase,players,local,host,actor,night,role,finished,dead}=v
+ const alive=players.filter(p=>!dead.includes(p.id))
+ const history=v.log.slice(-3).map(t=>'<p>'+esc(t)+'</p>').join('')
+ const roster=players.map(p=>'<div class="tile row"><b>'+name(p.id)+'</b><span>'+(v.roles?v.roles[p.id]:dead.includes(p.id)?'Out':finished?.includes(p.id)?'✓':'')+'</span></div>').join('')
+ const next=t=>host?btn(t,"send('advance')",'hot'):wait
+ let h='<small>Mafia &nbsp; / &nbsp; '+(phase==='night'?'Night ':'Day ')+night+' · '+alive.length+' alive</small>'
+ if(phase==='result')return h+title(v.winner)+history+roster+(host?btn('Play again','reset()','hot'):wait)
+ if(phase==='day')return h+title('Dawn breaks')+history+'<p>'+name(v.first)+' starts the discussion. Only survivors speak. Who do you suspect?</p>'+next('Open vote')+roster
+ if(phase==='dusk')return h+$('art').innerHTML+title('The sun sets')+history+next('Begin next night')+roster
+ const dark=phase==='night'
+ if(!actor)return h+title(dead.includes(v.me)?'You’re out':dark?'Night turn sealed':'Vote locked')+'<p>Stay silent. Waiting for the others…</p>'+roster
+ if(!shown&&(local||dark))return h+(dark?$('art').innerHTML:'')+title((local?'Pass to ':'Your turn, ')+name(actor))+'<p>'+(dark?'Keep your screen hidden. Everyone takes a turn.':'Keep your vote secret.')+'</p>'+btn(dark?'Reveal role':'Vote privately','look()','hot')+'<p>'+finished.length+' of '+alive.length+' finished</p>'
+ if(v.receipt)return h+title(esc(v.receipt))+btn('Hide & finish turn',"send('seal')",'hot')
+ if(dark){
+  h+=title(role)
+  const desc={Doctor:'Protect someone, including yourself. You cannot protect the same person two nights in a row.',Detective:'Investigate one person. Only you see the result.',Villager:'Pick someone you suspect. This cover action has no effect. Hunt the Mafia by day.'}
+  if(role==='Mafia')h+='<p>Mafia team · '+v.allies.map(name).join(', ')+'</p><p>'+(actor===v.lead?'You lead tonight. Pick someone to eliminate.':name(v.lead)+' leads tonight. Pick a cover target. Only the leader’s choice counts.')+'</p>'
+  else h+='<p>'+desc[role]+'</p>'
+ }else h+=title('Vote someone out')+'<p>Most votes loses. A tie spares everyone.</p>'
+ return h+v.targets.map(id=>btn(name(id),"send('"+(dark?'move':'ballot')+"',{id:'"+id+"'})")).join('')
+}
 function home(){
+ document.body.classList.toggle('dark',mafia)
  $('exit').hidden=true
- main.innerHTML=$('art').innerHTML+'<h1>IMPOST<span>O</span>R</h1><small>3–20 players &nbsp; · &nbsp; 1 liar</small><p>One secret word. One of you is bluffing.</p>'+
+ main.innerHTML=$('art').innerHTML+(mafia?'<h1>MAF<span>I</span>A</h1>':'<h1>IMPOST<span>O</span>R</h1>')+tabs()+(mafia?'<small>5–20 players · No narrator</small><p>Survive the night. Expose the Mafia by day.</p>':'<small>3–20 players · 1 liar</small><p>One secret word. One of you is bluffing.</p>')+
  btn(icon('M13 3h14q3 0 3 3v28q0 3-3 3H13q-3 0-3-3V6q0-3 3-3M18 32h4M17 8h6')+'<div>One device<em>Pass the phone around</em></div><strong>›</strong>','setup(0)','option hot')+
  btn(icon('M15 22q-11-1-11 11h26q0-12-11-11M17 6a7 7 0 1 0 .01 0M28 8a6 6 0 0 1 0 12m1 3q8 0 8 9h-3')+'<div>Host a room<em>Everyone on their own phone</em></div><strong>›</strong>','setup(1)','option')+btn('Join with a code →','setup(2)','join')
 }
 function setup(type){
  $('exit').hidden=false
- main.innerHTML='<div class="panel"><small>After dark</small><h2>'+['One device','Host a room','Join a room'][type]+'</h2>'+(type===0?'<p>Enter 3–20 names, one per line or separated by commas.</p><textarea id="names" rows="5" placeholder="Alex, Sam, Taylor">'+esc(names)+'</textarea>':'<label class="label" for="name">Your name</label><input id="name" maxlength="18" placeholder="Nickname">'+(type===2?'<label class="label" for="code">Room code</label><input id="code" maxlength="5" style="text-transform:uppercase" value="'+esc(new URLSearchParams(location.search).get('room')||'')+'">':''))+btn(['Choose settings','Create room','Join room'][type],'enter('+type+')','hot')+'</div>'
+ main.innerHTML='<div class="panel"><small>After dark</small><h2>'+['One device','Host a room','Join a room'][type]+'</h2>'+(type===0?'<p>Enter '+(mafia?5:3)+'–20 names, one per line or separated by commas.</p><textarea id="names" rows="5" placeholder="Alex, Sam, Taylor">'+esc(names)+'</textarea>':'<label class="label" for="name">Your name</label><input id="name" maxlength="18" placeholder="Nickname">'+(type===2?'<label class="label" for="code">Room code</label><input id="code" maxlength="5" style="text-transform:uppercase" value="'+esc(new URLSearchParams(location.search).get('room')||'')+'">':''))+btn(['Choose settings','Create room','Join room'][type],'enter('+type+')','hot')+'</div>'
 }
 function enter(t){
  if(t===0){
   names=$('names').value
   const list=names.split(/[,\n]/).map(s=>s.trim()).filter(Boolean)
-  if(list.length<3)return note('Enter at least three names.')
+  if(list.length<(mafia?5:3))return note('Enter at least '+(mafia?5:3)+' names.')
   send('create',{name:list.shift(),names:list})
  }else send(t===1?'create':'join',{name:$('name').value,code:$('code')?.value.trim().toUpperCase()})
 }
 async function send(action,data={}){
- if(busy)return
+ if(busy){if(action!=='sync')note('Syncing… tap again in a moment.');return}
  busy=true
  try{
- const r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...session,action,round:v?.round,rev:v?.rev,...data}),signal:AbortSignal.timeout(10000)})
+ const r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...session,action,mafia,night:v?.night,round:v?.round,rev:v?.rev,...data}),signal:AbortSignal.timeout(10000)})
  const next=await r.json()
  if(next.error){
   if(/expired|no longer|unavailable. Check/.test(next.error)&&session)clearRoom()
@@ -64,8 +135,10 @@ async function send(action,data={}){
  }
  if(action==='sync'&&v?.rev===next.rev)return
  if(next.token){session={code:next.code,token:next.token};sessionStorage.room=JSON.stringify(session)}
- if(v?.phase!==next.phase||action!=='sync')shown=false
- v=next;render()
+ const phaseChanged=v?.phase!==next.phase
+ if(phaseChanged||(action!=='sync'&&action!=='move')||v?.actor!==next.actor)shown=false
+ v=next;mafia=!!v.mafia;render()
+ if(action!=='sync'||phaseChanged)window.scrollTo(0,0)
  }catch{note('Connection lost. Check your network and retry.')}finally{busy=false}
 }
 function clearRoom(){sessionStorage.removeItem('room');session=v=null;shown=false;config={};history.replaceState(null,'',location.pathname);home()}
@@ -80,6 +153,7 @@ function look(){shown=!shown;render()}
 function reset(){if(v.phase==='result'||confirm('Cancel this round for everyone?'))send('reset')}
 function opts(list,val){return list.map(x=>'<option '+(x===val?'selected':'')+'>'+x+'</option>').join('')}
 function render(){
+ document.body.classList.toggle('dark',mafia)
  $('exit').hidden=false
  const {players:ps,phase,me,host,local}=v
  const name=id=>esc(ps.find(x=>x.id===id).name)
@@ -91,20 +165,28 @@ function render(){
  if(phase==='lobby'){
   h+=local?title('Round settings'):'<div class="panel"><small>Room code</small><div class="code">'+session.code+'</div>'+btn('Copy invite link','copyLink()','mini')+'</div>'
   if(host){
+   h+=tabs()
+   if(mafia){
+    h+='<p>'+Math.max(1,Math.floor(ps.length/4))+' Mafia · 1 Doctor · 1 Detective<br>Everyone else is a Villager.</p><p>Everyone acts in secret each night. Discuss and vote by day. The host advances play, even if eliminated.</p>'+btn('Begin night one',"send('start',{mafia:true})",'hot')
+   }else{
    const mode=config.mode||v.mode
    h+='<label class="label">Impostor card</label><select onchange="config.mode=this.value;render()">'+opts(['Blank','Hint','Decoy'],mode)+'</select><div class="muted">'+({Blank:'You know you’re the impostor. No word.',Hint:'You get one indirect hint and know your role.',Decoy:'A different word. No one knows their role.'})[mode]+'</div><label><input type="checkbox" '+((config.challenge??v.challenge)?'checked':'')+' onchange="config.challenge=this.checked;render()">Topic mode · choose a category</label>'
    if(config.challenge??v.challenge)h+='<select onchange="config.topic=this.value">'+opts(['Any',...topics],config.topic||v.topic)+'</select><div class="muted">Only give clues connected to this topic.</div>'
-   h+=btn('Start round →',"send('start',{mode:config.mode||v.mode,challenge:config.challenge??v.challenge,topic:(config.challenge??v.challenge)?config.topic||v.topic:'Any'})",'hot')
-  }else h+=wait
-  h+='<p>'+ps.length+' / 20 players · 3 minimum</p>'+roster
+   h+=speechSetup()+btn('Start round →',"send('start',{mafia:false,speech:config.speech||v.speech,letter:config.letter,mode:config.mode||v.mode,challenge:config.challenge??v.challenge,topic:(config.challenge??v.challenge)?config.topic||v.topic:'Any'})",'hot')
+   }
+  }else h+=title(mafia?'Mafia':'Impostor')+wait
+  h+='<p>'+ps.length+' / 20 players · '+(mafia?5:3)+' minimum</p>'+roster
   if(local)h+=btn('Edit names','editNames()','join')
+ }else if(mafia){
+  h=renderMafia(name,title,wait)
  }else if(phase==='deal'){
+  h+=restriction()
   const done=v.ready.includes(me)&&!local
   if(done)h+=title('Card hidden')+'<p>Waiting for everyone to check their cards.</p>'+roster
   else if(shown)h+=card()+btn('Hide & continue',"send('ready')",'hot')
   else h+=title(local?'Pass to '+name(ps[v.ready.length].id):name(me))+'<p>Only you should see the next screen.</p>'+btn('Reveal my card','look()','hot')+'<p>'+v.ready.length+' of '+ps.length+' ready</p>'
  }else if(phase==='talk'){
-  h+=$('art').innerHTML+title(name(v.first)+' starts!')+'<p>Go clockwise. Give one clue each without saying your word.'+(v.category?' Every clue must relate to '+v.category+'.':'')+' Discuss who’s bluffing.</p>'
+  h+=$('art').innerHTML+title(name(v.first)+' starts!')+restriction()+'<p>Go clockwise. Take turns describing your word without saying it.'+(v.category?' Every clue must relate to '+v.category+'.':'')+' Discuss who’s bluffing.</p>'
   if(!local)h+=(shown?card():'')+btn(shown?'Hide card':'Peek at my card','look()','mini')
   h+=host?btn('Start voting',"send('vote')",'hot'):wait
  }else if(phase==='vote'){

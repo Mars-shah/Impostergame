@@ -5,6 +5,7 @@ async function api(db,a){
   await db.prepare('CREATE TABLE IF NOT EXISTS rooms(code TEXT PRIMARY KEY,data TEXT,rev INTEGER,expires INTEGER)').run()
   await db.prepare('DELETE FROM rooms WHERE expires<?').bind(now).run()
   const g=lobby(),p=add(g,a.name)
+  g.mafia=!!a.mafia
   if(a.names){check(Array.isArray(a.names));for(const n of a.names)add(g,n);g.local=true}
   for(let i=0;i<5;i++){
    const code=Array.from({length:5},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[draw(32)]).join('')

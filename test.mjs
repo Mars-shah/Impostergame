@@ -32,6 +32,47 @@ try{
  assert.match((await req('sync',h)).winner,/Tie/)
  assert.equal((await req('reset',h)).phase,'lobby')
  }
+ for(const local of [false,true]){
+  const h=await req('create',{}, {name:'Host',mafia:true,names:local?['B','C','D','E']:undefined})
+  const people=[h]
+  if(!local)for(const name of ['B','C','D','E'])people.push(await req('join',{code:h.code},{name}))
+  let state=await req('start',h,{mafia:true})
+  const ids=state.players.map(x=>x.id)
+  const call=async(action,user,more={})=>{
+   state=await req(action,local?{...h,rev:state.rev}:user,{night:1,...more})
+   assert(!state.error,state.error)
+   return state
+  }
+  const roles={}
+  for(let i=0;i<5;i++){
+   const u=local?h:people[i]
+   const card=await call('sync',u)
+   assert.equal(card.actor,ids[i])
+   assert(!card.roles&&!card.moves)
+   roles[card.role]=card.actor
+   const id=card.targets[0]
+   const receipt=await call('move',u,{id})
+   assert(receipt.receipt)
+   await call('seal',u)
+   if(!local)assert(!state.role&&!state.receipt)
+  }
+  assert.equal(state.phase,'day')
+  assert(roles.Mafia&&roles.Doctor&&roles.Detective&&roles.Villager)
+  const alive=ids.filter(x=>!state.dead.includes(x))
+  await call('advance',h)
+  for(const actor of alive){
+   const u=local?h:people.find(x=>x.me===actor)
+   const id=actor===roles.Mafia?alive.find(x=>x!==actor):roles.Mafia
+   await call('ballot',u,{id})
+  }
+  assert.equal(state.winner,'Town wins')
+  await call('reset',h)
+  await call('game',h,{mafia:false})
+  await call('start',h,{topic:'Sports',mode:'Hint',challenge:true,speech:'Starts with…',letter:'M'})
+  assert.equal(state.letter,'M')
+  assert.equal(state.category,'Sports')
+  assert(!state.roles&&!state.mafia)
+ }
  let p=await req('create',{}, {name:'A',names:['B','C']})
  p=await req('start',p,{topic:'Any',mode:'Decoy'})
  for(let i=0;i<3;i++){p=await req('ready',p)}
@@ -44,7 +85,7 @@ try{
 
 // Draw a full deck in each mode, checking the role views and the refill.
 const game=new Function(readFileSync('engine.js','utf8')+';return {lobby,add,act,view}')()
-for(const [topic,size] of [['Places',45],['Celebrities',50]]){
+for(const [topic,size] of [['Places',45],['Celebrities',50],...['Food & drinks','Sports','Animals','Jobs','At the mall','Technology','Music','Space'].map(t=>[t,12])]){
  for(const mode of ['Blank','Hint','Decoy']){
   const g=game.lobby(),players=['A','B','C'].map(n=>game.add(g,n))
   const seen=new Set()
@@ -65,3 +106,61 @@ for(const [topic,size] of [['Places',45],['Celebrities',50]]){
  }
 }
 console.log('Places and Celebrities passed')
+for(const count of [5,8,12,20]){
+ const g=game.lobby()
+ const players=Array.from({length:count},(_,i)=>game.add(g,'Player '+i))
+ const host=players[0]
+ const act=(p,action,id)=>game.act(g,p,{action,id,round:g.round,night:g.night})
+ game.act(g,host,{action:'start',mafia:true})
+ const team=players.filter(p=>g.roles[p.id]==='Mafia')
+ assert.equal(team.length,Math.floor(count/4))
+ const firstLead=g.lead
+ const doctor=players.find(p=>g.roles[p.id]==='Doctor')
+ for(let i=0;i<12&&g.phase!=='result';i++){
+  const living=players.filter(p=>!g.dead.includes(p.id))
+  const victim=i===0?doctor:living.find(p=>g.roles[p.id]!=='Mafia'&&p!==doctor)
+  assert.throws(()=>act(players[1],'advance'))
+  if(i===1&&count>=8)assert.notEqual(g.lead,firstLead)
+  for(const p of living){
+   const v=game.view(g,p)
+   if(p===doctor&&i===1)assert(!v.targets.includes(doctor.id))
+   if(p.id===g.lead)assert.throws(()=>act(p,'move',team[0].id))
+   const id=p.id===g.lead?victim.id:p===doctor?(i===0?doctor.id:v.targets.find(x=>x!==victim.id)):v.targets[0]
+   act(p,'move',id);act(p,'seal')
+  }
+  if(i===0)assert.equal(g.dead.length,0)
+  if(g.phase==='result')break
+  act(host,'advance')
+  const alive=players.filter(p=>!g.dead.includes(p.id))
+  alive.forEach((p,j)=>act(p,'ballot',alive[(j+1)%alive.length].id))
+  assert.equal(g.phase,'dusk')
+  act(host,'advance')
+ }
+ assert.equal(g.winner,'Mafia wins')
+}
+console.log('Mafia night rotation, saves, ties and both win conditions passed')
+
+// Exercise the rendered controls with a minimal document stub.
+const worker=(await import('./dist/server/index.js')).default
+const page=await (await worker.fetch(new Request('https://example.org/'))).text()
+const main={innerHTML:''}
+const ui=new Function('document','location','sessionStorage','setInterval',page.split('<script>')[1].split('</script>')[0]+
+ ';return state=>{session={code:"TESTS"};v=state;mafia=v.mafia;shown=false;render();const hidden=main.innerHTML;shown=true;render();return [hidden,main.innerHTML]}')(
+ {querySelector:()=>main,getElementById:()=>({innerHTML:''}),body:{classList:{toggle(){}}},addEventListener(){}},{search:''},{},()=>{})
+assert(main.innerHTML.includes('Mafia'))
+const g=game.lobby(),host=game.add(g,'a')
+for(const n of ['b','c','d','e'])game.add(g,n)
+assert(ui(game.view(g,host))[0].includes('Speaking rule'))
+game.act(g,host,{action:'start',topic:'Space',mode:'Blank',challenge:true,speech:'Starts with…',letter:'R'})
+for(const p of g.players){
+ const [hidden,shown]=ui(game.view(g,p))
+ assert(hidden.includes('Start with R')&&shown.includes('Start with R'))
+}
+game.act(g,host,{action:'reset'})
+game.act(g,host,{action:'start',mafia:true})
+for(const p of g.players){
+ const [hidden,shown]=ui(game.view(g,p))
+ assert(hidden.includes('Reveal role')&&shown.includes(g.roles[p.id]))
+ assert(!hidden.includes('<h2>'+g.roles[p.id]+'</h2>'))
+}
+console.log('Rendered controls passed')
